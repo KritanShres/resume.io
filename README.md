@@ -10,7 +10,7 @@ A full-stack web application that lets users create, customize, and export profe
 - **4 Resume Templates** — Classic, Minimal, Minimal with Image, and Modern
 - **AI Enhancements** — Powered by Google Gemini 2.5 Flash to improve professional summaries and job descriptions
 - **PDF Import** — Upload an existing resume PDF and have AI parse it into structured fields
-- **PDF Export** — Download your resume as a PDF using html2canvas + jsPDF
+- **PDF Export** — Download your resume as a PDF using `react-to-print` (browser print dialog)
 - **Profile Images** — Upload and manage profile photos via ImageKit (with background removal support)
 - **Public Sharing** — Make a resume publicly accessible via a shareable link
 - **Live Preview** — See your resume update in real time as you edit
@@ -31,7 +31,8 @@ A full-stack web application that lets users create, customize, and export profe
 | Redux Toolkit | 2.12.0 | Global state management |
 | Tailwind CSS | 4.3.0 | Utility-first styling |
 | Axios | 1.16.1 | HTTP client |
-| jsPDF + html2canvas | 4.2.1 / 1.4.1 | PDF export |
+| react-to-print | 3.3.0 | PDF export via browser print dialog |
+| jsPDF + html2canvas | 4.2.1 / 1.4.1 | PDF generation (legacy, still in deps) |
 | Lucide React | 1.16.0 | Icons |
 | React Hot Toast | 2.6.0 | Toast notifications |
 
@@ -64,7 +65,7 @@ resume-builder/
 │   │   ├── components/
 │   │   │   ├── templates/     # ClassicTemplate, MinimalTemplate, ModernTemplate, MinimalImageTemplate
 │   │   │   ├── Navbar.jsx
-│   │   │   ├── ResumePreview.jsx
+│   │   │   ├── ResumePreview.jsx      # forwardRef component — ref passed for react-to-print
 │   │   │   ├── PersonalInfo.jsx
 │   │   │   ├── ProfessionalSummary.jsx
 │   │   │   ├── Experience.jsx

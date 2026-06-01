@@ -1,10 +1,10 @@
-import React from 'react'
+import { forwardRef, React } from 'react'
 import ModernTemplate from "./templates/ModernTemplate.jsx"
 import ClassicTemplate from './templates/ClassicTemplate'
 import MinimalTemplate from "./templates/MinimalTemplate.jsx"
 import MinimalImageTemplate from "./templates/MinimalImageTemplate.jsx"
 
-const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
+const ResumePreview = forwardRef(({ data, template, accentColor, classes = "" }, ref) => {
   const renderTemplate = () => {
     switch (template) {
       case "modern":
@@ -19,50 +19,13 @@ const ResumePreview = ({ data, template, accentColor, classes = "" }) => {
   }
 
   return (
-    <div className='w-full bg-gray-100'>
+    <div ref={ref} className='w-full bg-gray-100'>
       <div id="resume-preview" className="border border-gray-200 print:shadow-none print:border-none">
         {renderTemplate()}
       </div>
-
-      <style>
-        {`
-          @page {
-            size: letter;
-            margin: 0;
-          }
-
-          @media print {
-            html, body {
-              width: 8.5in;
-              height: 11in;
-              overflow: hidden;
-            }
-
-            body * {
-              visibility: hidden;
-            }
-
-            #resume-preview,
-            #resume-preview * {
-              visibility: visible;
-            }
-
-            #resume-preview {
-              position: fixed;
-              left: 0;
-              top: 0;
-              width: 100%;
-              height: auto;
-              margin: 0;
-              padding: 0;
-              box-shadow: none !important;
-              border: none !important;
-            }
-          }
-        `}
-      </style>
     </div>
   )
-}
+})
+
 
 export default ResumePreview

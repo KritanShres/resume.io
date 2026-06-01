@@ -15,11 +15,13 @@ import { useSelector } from 'react-redux'
 import api from '../configs/api.js'
 import toast from 'react-hot-toast'
 import { useRef } from 'react';
+import { useReactToPrint } from 'react-to-print'
 
 const ResumeBuilder = () => {
   const { resumeId } = useParams()
   const {token} = useSelector(state => state.auth)
   const saveTimeoutRef = useRef(null)
+  const resumeRef = useRef()
 
   const [resumeData, setResumeData] = useState({
     _id: "",
@@ -57,7 +59,6 @@ const ResumeBuilder = () => {
        console.log(error.message)
     }
   }
-
 
   const activeSection = sections[activeSectionIndex]
 
@@ -126,9 +127,10 @@ const ResumeBuilder = () => {
     }, 1000) 
   }
 
-  const downloadResume = () => {
-    window.print()
-  };
+  const reactToPrintDownload = useReactToPrint({
+    contentRef: resumeRef,
+    documentTitle: resumeData.title || 'resume'
+  })
 
   useEffect(() => {
     loadExistingResume()
@@ -243,7 +245,7 @@ const ResumeBuilder = () => {
                 </button>
 
                 <button
-                  onClick={downloadResume}
+                  onClick={reactToPrintDownload}
                   className='flex items-center gap-2 px-6 py-2 text-xs bg-linear-to-br from-green-100 to-green-200 text-green-600 rounded-lg ring ring-green-300 hover:ring-green-400 transition-colors'
                 >
                   <DownloadIcon className='size-4' /> Download
@@ -251,6 +253,7 @@ const ResumeBuilder = () => {
               </div>
 
               <ResumePreview
+                ref ={resumeRef}
                 data={resumeData}
                 template={resumeData.template}
                 accentColor={resumeData.accent_color}
